@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GANITH — A Math Hunt (Ganith 2k25 - Laptop Round)</title>
+
+  <style>
+    /* ----------------- Base / Theme (kept from snighdha) ----------------- */
+    :root{
+      --accent-ruby: #9b1226;
+      --accent-blue: #164b72;
+      --glass: rgba(255,255,255,0.06);
+      --panel-bg: rgba(8,16,30,0.55);
+      --muted: rgba(255,255,255,0.82);
+      --comic-shadow: 0 8px 0 rgba(0,0,0,0.35);
+      --text-primary: #052235; /* darker blue for primary text */
+      --modal-correct: #2e7d32; /* green */
+      --modal-wrong: #b71c1c; /* red */
+    }
+    html,body{height:100%;margin:0;font-family: "Comic Sans MS", "Bangers", "Poppins", system-ui, sans-serif;background:#071028;color: var(--text-primary);}
+    body{
+      /* restored background style (local images in project folder) */
+      background-image:
+        url("./finalll.jpg"),
+        url("./bg.jpg"),
+        url("./bg2.jpg"),
+        linear-gradient(180deg, rgba(255,255,255,0.06), rgba(245,247,250,0.06));
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-blend-mode: soft-light;
+      min-height:100vh;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      color: #08121c; /* default dark text to increase contrast on lighter panels */
+    }
+    /* subtle decorative noise over the background; keep very low opacity so image shows through */
+  body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(circle at 10% 20%, rgba(255,255,255,0.02) 0 2px, transparent 2px),radial-gradient(circle at 80% 80%, rgba(255,255,255,0.01) 0 3px, transparent 3px);opacity:0.04;mix-blend-mode: overlay;pointer-events:none;z-index:0}
+  .vignette::after{content:"";position:fixed;inset:0;pointer-events:none;background: radial-gradient(ellipse at center, rgba(0,0,0,0) 30%, rgba(0,0,0,0.06) 85%);z-index:3}
+    /* background overlay used to darken busy backgrounds — reduced darkness so content is visible */
+    .bg-overlay{position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(rgba(255,255,255,0.06), rgba(255,255,255,0.02));mix-blend-mode:normal}
+    .app {min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:18px;position:relative;z-index:2;padding:20px;box-sizing:border-box}
+  /* full-bleed glass header */
+  header.site-header{width:100vw;left:0;right:0;max-width:none;height:140px;border-radius:0;overflow:visible;position:relative;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;z-index:50}
+  header.site-header::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter: blur(6px);-webkit-backdrop-filter: blur(6px);pointer-events:none}
+  /* hide the header banner image on the homepage as requested */
+  header.site-header .top-banner{display:none}
+  header .header-inner{width:100%;max-width:1200px;padding:12px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;z-index:5;text-align:center}
+  header .logo {width:86px;height:86px;border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,0.08);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.25));display:flex;align-items:center;justify-content:center}
+  header .logo img{width:100%;height:100%;object-fit:contain;display:block;background:transparent;mix-blend-mode:multiply}
+  /* event logo specific tweaks: ensure white pixels blend away on dark backgrounds */
+  .event-logo{background:transparent;mix-blend-mode:multiply}
+  /* header title layout requested by user */
+  .header-titles{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff}
+  .header-top{font-size:14px;font-weight:800;letter-spacing:2px;opacity:0.98;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,0.6)}
+  .header-mid{font-size:16px;font-weight:900;opacity:1;color:#ffb86b;text-shadow:0 2px 6px rgba(0,0,0,0.5)}
+  .header-main{font-size:34px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(90deg,#ffd166,#ff7b00);text-shadow:0 6px 18px rgba(255,140,20,0.12),0 2px 6px rgba(0,0,0,0.6);-webkit-text-stroke:0.6px rgba(0,0,0,0.25)}
+    /* background overlay intentionally minimal so the background image is visible */
+    .bg-overlay{position:fixed;inset:0;pointer-events:none;z-index:0;background:transparent;mix-blend-mode:normal}
+    .bg-overlay::after{content:"";position:absolute;inset:0;background-image:none;opacity:0}
+
+  
+
+  /* card grid styles (responsive) */
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:18px;max-width:980px;margin:24px auto}
+  /* Make the "Select Your Card" panel transparent (remove white background) */
+  #cardGridSection .question-panel{background:transparent;border:none;box-shadow:none;padding:18px;color:#fff}
+  #cardGridSection .question-panel h2, #cardGridSection .question-panel p{color:#fff}
+  /* Creative folded-paper style cards */
+  /* Transparent numbered boxes for levels */
+  .card-btn{aspect-ratio:1/1;border-radius:12px;background:transparent;border:2px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;cursor:pointer;box-shadow:0 8px 18px rgba(2,6,23,0.35);transition:transform .22s ease, box-shadow .22s ease;position:relative;overflow:visible;padding:0}
+  .card-btn::before{display:none}
+  .card-btn .numbox{z-index:2;font-size:22px;color:#ffffff;padding:10px 14px;border-radius:9px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.03);backdrop-filter:blur(4px)}
+  .card-btn:hover{transform:translateY(-8px);box-shadow:0 28px 44px rgba(2,6,23,0.55)}
+  .card-btn:disabled{opacity:0.45;cursor:not-allowed;filter:grayscale(20%);transform:none}
+  .card-reveal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(255,255,255,0.6);z-index:210}
+  .card-reveal .card{background:linear-gradient(180deg,#ffffff,#f4f6f8);padding:30px;border-radius:18px;border:1px solid rgba(0,0,0,0.06);text-align:center;color:#08121c;box-shadow:0 30px 60px rgba(0,0,0,0.10);transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.9,.3,1)}
+  .card-reveal .card.flip{transform:rotateY(180deg)}
+  .card-reveal .card .bignum{font-size:6rem;font-weight:900;color:#ffb86b;margin-bottom:8px}
+  .card-reveal .card .front, .card-reveal .card .back{backface-visibility:hidden;position:relative}
+  .card-reveal .card .back{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotateY(180deg)}
+  .click-to-flip{margin-top:6px;color:var(--muted);font-weight:800}
+  #scoreBox{position:fixed; top:18px; right:18px;background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(250,250,250,0.95));padding:10px 14px; border-radius:10px; z-index:50;border:1px solid rgba(0,0,0,0.06);font-weight:800; color:#08121c; backdrop-filter: blur(2px)}
+    #progressWrap{position:fixed; left:50%; transform:translateX(-50%); top:22px; z-index:45;width:48%; max-width:680px; min-width:260px;display:flex;align-items:center;gap:12px}
+    #progressLabel{font-size:13px;color:var(--muted);width:72px}
+    .scale-track{flex:1;height:14px;background:linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));border-radius:14px;position:relative;border:1px solid rgba(255,255,255,0.04)}
+    .scale-progress{height:100%;width:0%;border-radius:14px;background:linear-gradient(90deg,var(--accent-ruby),#ff7b7b);transition:width .35s ease}
+    .content {width:100%;max-width:1200px;display:grid;grid-template-columns: 1fr 340px;gap:18px;align-items:start;z-index:4;padding-bottom:40px}
+    .home {grid-column: 1 / -1;display:flex;justify-content:center;align-items:center;min-height:420px}
+  /* start card uses a subtle glass look instead of solid white */
+  .start-card{background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));border-radius:12px;padding:22px;width:92%;max-width:760px;text-align:center;border:1px solid rgba(255,255,255,0.06);box-shadow:0 12px 30px rgba(2,6,23,0.28);backdrop-filter:blur(6px)}
+    .start-card h1{font-family:'Bangers';font-size:56px;margin:0 0 8px 0;color:#fff;text-shadow:0 6px 18px rgba(0,0,0,0.45)}
+    .start-card p{color:rgba(255,255,255,0.9);margin:0 0 16px}
+    /* lively CTA button: remove flat white look, add gradient, hover, focus and subtle pulse */
+    .btn-cta{background:linear-gradient(90deg,var(--accent-ruby),#ff6b6b);color:#fff;padding:14px 28px;border:none;border-radius:12px;font-size:20px;cursor:pointer;font-weight:900;box-shadow:0 18px 40px rgba(155,18,38,0.14);transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+    .btn-cta:hover{transform:translateY(-6px);box-shadow:0 34px 64px rgba(155,18,38,0.18);filter:brightness(1.04)}
+    .btn-cta:active{transform:translateY(-2px) scale(.997);box-shadow:0 22px 44px rgba(155,18,38,0.16)}
+    .btn-cta:focus{outline:none;box-shadow:0 0 0 8px rgba(155,18,38,0.10),0 22px 44px rgba(155,18,38,0.16)}
+    @keyframes heartbeat{0%{transform:scale(1)}30%{transform:scale(1.03)}60%{transform:scale(0.995)}100%{transform:scale(1)}}
+    /* subtle breathing pulse when focused to draw attention without being distracting */
+    .btn-cta:focus{animation:heartbeat 1.6s ease-in-out infinite}
+  .question-panel{background: linear-gradient(180deg, #ffffff, #fbfbfc);padding:18px;border-radius:12px;min-height:320px;display:flex;flex-direction:column;gap:12px;position:relative;border:1px solid rgba(0,0,0,0.06);backdrop-filter: none;color:#08121c}
+  .q-header{display:flex;justify-content:space-between;align-items:center}
+  .q-num{color:var(--muted);font-size:13px}
+  .q-text{font-size:20px;font-weight:800;margin-top:8px;color:var(--text-primary)}
+  .options{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+  .opt-btn{padding:12px 14px;border-radius:10px;background:linear-gradient(180deg, #ffffff, #f6f7f8);border:1px solid rgba(0,0,0,0.06);cursor:pointer;font-weight:800;min-width:120px;text-align:center;color:var(--text-primary);box-shadow:inset 0 -6px 12px rgba(255,255,255,0.4)}
+  .opt-btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,0.12)}
+  .opt-btn:disabled{opacity:0.5;cursor:not-allowed}
+  aside.right-panel{background: linear-gradient(180deg, #ffffff, #fbfbfb);padding:16px;border-radius:12px;min-height:260px;border:1px solid rgba(0,0,0,0.06);box-shadow: 0 6px 18px rgba(0,0,0,0.06)}
+  .rules h3{margin:0 0 12px 0;font-size:20px;color:#08121c}
+  .rules p{color:#08121c;line-height:1.6;font-weight:700}
+  /* subtle math bubbles decorative system (responsive + low-contrast) */
+  .math-bubbles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .math-bubbles .bubble{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:50%;opacity:0.12;color:#ffb86b;font-weight:900}
+  .math-bubbles .bubble::after{content:'';position:absolute;inset:0;border-radius:50%;filter:blur(14px);}
+  .bubble.s1{width:140px;height:140px;left:6%;top:10%;background:radial-gradient(circle,#ffd166,#ffb86b);animation:floatA 12s ease-in-out infinite}
+  .bubble.s2{width:120px;height:120px;left:78%;top:8%;background:radial-gradient(circle,#ffd1a3,#ff7b00);animation:floatB 14s ease-in-out infinite}
+  .bubble.s3{width:100px;height:100px;left:30%;top:72%;background:radial-gradient(circle,#ffe9c7,#ffd166);animation:floatA 11s ease-in-out infinite}
+  .bubble.s4{width:90px;height:90px;left:70%;top:60%;background:radial-gradient(circle,#ffd8a8,#ffb86b);animation:floatC 13s ease-in-out infinite}
+  .bubble.s5{width:160px;height:160px;left:46%;top:28%;background:radial-gradient(circle,#fff1d6,#ffd166);animation:floatB 16s ease-in-out infinite}
+  .bubble.s6{width:80px;height:80px;left:12%;top:50%;background:radial-gradient(circle,#fff0d9,#ffc88a);animation:floatC 18s ease-in-out infinite}
+  .bubble .glyph{position:relative;font-size:36px;mix-blend-mode:overlay}
+  @keyframes floatA{0%{transform:translateY(0) translateX(0)}50%{transform:translateY(-36px) translateX(12px)}100%{transform:translateY(0) translateX(0)}}
+  @keyframes floatB{0%{transform:translateY(0) translateX(0)}50%{transform:translateY(-48px) translateX(-10px)}100%{transform:translateY(0) translateX(0)}}
+  @keyframes floatC{0%{transform:translateY(0) translateX(0)}50%{transform:translateY(-28px) translateX(8px)}100%{transform:translateY(0) translateX(0)}}
+    .modal {position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.55);z-index:200}
+    .modal .box{background:#08121c;padding:20px;border-radius:10px;border:2px solid rgba(255,255,255,0.06);min-width:320px;text-align:center}
+  .modal .box h2{margin:0 0 12px;font-size:20px;color:#ffffff}
+  .modal .box.success h2{color:var(--modal-correct)}
+  .modal .box.wrong h2{color:var(--modal-wrong)}
+  .modal .box p{color:var(--muted);margin:6px 0 12px}
+  .modal .box.success{border:3px solid var(--modal-correct)}
+  .modal .box.wrong{border:3px solid var(--modal-wrong)}
+    @media(max-width:980px){.content{grid-template-columns:1fr}aside.right-panel{order:2}.start-card h1{font-size:42px}header.site-header{height:140px}#progressWrap{width:72%}}
+
+    /* Paper unfold result panel (enlarged and reworked) */
+    .paper-wrap{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:300;perspective:1400px;background:linear-gradient(rgba(2,6,23,0.45), rgba(2,6,23,0.45))}
+    .paper{width:70vw;height:40vh;max-width:920px;min-width:360px;background:linear-gradient(180deg,#ffffff,#fbfbfb);border-radius:12px;box-shadow:0 40px 90px rgba(2,8,20,0.7);transform-origin:top center;transform-style:preserve-3d;padding:0;display:flex;flex-direction:column;overflow:hidden}
+    .paper .fold-top{height:64px;background:linear-gradient(180deg,#f6f6f6,#efefef);border-bottom:1px solid rgba(0,0,0,0.06);display:flex;align-items:center;justify-content:center;font-weight:900;color:#08121c;border-top-left-radius:12px;border-top-right-radius:12px;transform-origin:top center;backface-visibility:hidden;font-size:18px}
+    .paper .paper-body{padding:20px;color:#08121c;overflow:auto}
+    .paper .paper-body h3{margin:0 0 10px 0;font-size:22px}
+    .paper .paper-body p{margin:0;color:var(--muted);font-size:16px}
+    .paper .paper-cta{display:flex;justify-content:center;padding:12px;border-top:1px solid rgba(0,0,0,0.04);gap:12px;flex-shrink:0}
+    .paper .ok-btn{padding:12px 18px;border-radius:10px;border:none;background:var(--accent-blue);color:#fff;font-weight:900;cursor:pointer}
+    .paper.success .fold-top{background:linear-gradient(180deg,#e8f8ee,#dff3e6);color:var(--modal-correct)}
+    .paper.wrong .fold-top{background:linear-gradient(180deg,#fdecea,#fbecea);color:var(--modal-wrong)}
+    @keyframes unfoldTop{0%{transform:rotateX(-92deg)}55%{transform:rotateX(12deg)}100%{transform:rotateX(0deg)}}
+    @keyframes bodyPop{0%{transform:translateY(-10px) scale(0.98);opacity:0}60%{transform:translateY(6px) scale(1.01);opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
+    /* Entrance for the whole paper (scale + fade) */
+    @keyframes paperEntrance{0%{transform:scale(0.86);opacity:0}60%{transform:scale(1.02);opacity:1}100%{transform:scale(1);opacity:1}}
+    /* Success confetti pieces */
+    #confettiContainer{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:310}
+    .confetti-piece{position:absolute;width:10px;height:14px;border-radius:2px;opacity:0.95}
+    @keyframes confettiFall{0%{transform:translateY(-10vh) rotate(0deg);opacity:1}100%{transform:translateY(120vh) rotate(360deg);opacity:0.95}}
+    /* Wrong shake */
+    @keyframes shakeX{0%{transform:translateX(0)}20%{transform:translateX(-12px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(3px)}100%{transform:translateX(0)}}
+    .paper.shake{animation:shakeX .62s cubic-bezier(.36,.07,.19,.97);}
+    /* Title and content emphasis for success / wrong */
+    .paper .paper-body h3{font-size:30px;margin:0 0 10px 0;font-weight:900}
+    .paper .paper-body #paperContent{font-size:16px;line-height:1.5}
+    .paper.success .paper-body h3{color:var(--modal-correct);text-shadow:0 6px 24px rgba(46,125,50,0.12)}
+    .paper.wrong .paper-body h3{color:var(--modal-wrong);text-shadow:0 6px 24px rgba(183,28,28,0.08)}
+    .paper.success .ok-btn{background:linear-gradient(90deg,#2e7d32,#1b5e20)}
+    .paper.wrong .ok-btn{background:linear-gradient(90deg,#b71c1c,#7f1212)}
+    @media(max-width:720px){
+      header .header-inner{padding:8px}
+      .header-top{font-size:12px}
+      .header-mid{font-size:13px}
+      .header-main{font-size:20px}
+      .card-grid{gap:10px}
+      .card-btn{font-size:16px}
+      .question-panel{min-height:240px;padding:14px}
+      .q-text{font-size:18px}
+      .opt-btn{min-width:100px;padding:10px}
+      aside.right-panel{display:block}
+      .math-bubbles{display:block}
+    }
+  </style>
+</head>
+<body class="vignette">
+
+  <div class="app">
+  <div class="bg-overlay" aria-hidden="true"></div>
+  <!-- floating math decor -->
+  <div class="math-floating" aria-hidden="true">
+      <span style="left:6%;top:12%;animation-delay:0s">∑</span>
+      <span class="alt" style="left:84%;top:8%;animation-duration:10s;animation-delay:2s">π</span>
+      <span style="left:30%;top:72%;animation-duration:9s;animation-delay:1s">√</span>
+      <span class="alt" style="left:72%;top:62%;animation-duration:11s;animation-delay:3s">∞</span>
+      <span style="left:50%;top:32%;animation-duration:7s;animation-delay:0.6s">σ</span>
+      <span style="left:12%;top:52%;animation-duration:12s;animation-delay:4s">Σ</span>
+      <span style="left:44%;top:82%;animation-duration:8s;animation-delay:2.2s">√</span>
+      <span class="alt" style="left:88%;top:44%;animation-duration:9s;animation-delay:1.6s">∫</span>
+    </div>
+
+    <!-- header with banner and logo (re-using snighdha assets) -->
+    <header class="site-header" role="banner">
+      <div class="header-inner">
+        <!-- logos row (committee logo sits with association) -->
+        <div style="display:flex;align-items:center;gap:12px;justify-content:center">
+          <div class="logo" title="MSA Logo"><img src="./logo.png" alt="MSA Logo" onerror="this.style.display='none'" /></div>
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <div class="header-top">Mathematics and Statistics Association</div>
+            <div class="header-mid">Presents</div>
+            <div class="header-main">Ganith 2k25 - Treasure Hunt</div>
+          </div>
+          <!-- committee / event logo (place provided image as ./Ganith2k25.png and committee logo as ./logo.png) -->
+          <div class="logo" title="Event Logo" style="width:86px;height:86px;border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,0.06);background:transparent;padding:6px">
+            <img src="./Ganith2k25.png" alt="Event Logo" class="event-logo" style="width:100%;height:100%;object-fit:contain;display:block;background:transparent" onerror="this.style.display='none'" />
+          </div>
+        </div>
+      </div>
+    </header>
+
+  <!-- teams qualified and progress -->
+  <div id="scoreBox" aria-live="polite">Teams Qualified: <strong id="score">0</strong> / <span id="scoreMax">50</span></div>
+    <div id="progressWrap" aria-hidden="true">
+      <div id="progressLabel">Path:</div>
+      <div class="scale-track" aria-hidden="true"><div class="scale-progress" id="scaleProgress"></div></div>
+    </div>
+
+    <main class="content" role="main">
+      <!-- HOME (Start screen) -->
+      <section id="home" class="home" aria-label="Home screen">
+          <div class="start-card">
+                <div style="height:6px"></div>
+                <!-- event logo is shown in the header only for a single, consistent placement -->
+                <div style="height:10px"></div>
+                <button id="startBtn" class="btn-cta">Start the Quest →</button>
+          </div>
+      </section>
+
+      <!-- CARD GRID: displayed after Start -->
+      <section id="cardGridSection" style="display:none;grid-column:1/2;">
+        <div class="question-panel" style="padding:18px;">
+          <h2 style="margin:0 0 12px 0; font-size:22px;">Select Your Card</h2>
+          <p style="color:var(--muted); margin:0 0 12px 0;">Click a card to pop it up, then click to flip and reveal the question.</p>
+          <div id="cardGrid" class="card-grid" aria-hidden="false"></div>
+        </div>
+      </section>
+
+      <!-- Quiz area (hidden initially) -->
+      <section id="quizArea" style="display:none;grid-column:1/2;">
+        <div class="question-panel" id="questionPanel" aria-live="polite">
+          <div class="q-header">
+            <div>
+              <div class="q-num" id="qNum">Question 1 of 50</div>
+              <div class="q-text" id="qText">Loading question...</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:13px;color:var(--muted)">Time Left</div>
+              <div id="timer" style="font-weight:900;margin-top:6px;color:#ffd166">1:30</div>
+              <div style="height:8px"></div>
+              <div style="font-size:13px;color:var(--muted)">Hint</div>
+              <div id="hintBox" style="font-weight:800;margin-top:6px;color:var(--accent-ruby)">—</div>
+            </div>
+          </div>
+
+          <div class="options" id="options"></div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:var(--muted)">
+            <div>Choose the correct option to continue. A wrong answer returns you to the start.</div>
+            <div style="font-size:13px">Progress <span id="progTxt">0/50</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right panel (rules + events) -->
+      <aside class="right-panel" id="rightPanel" style="grid-column:2/3;">
+        <div class="rules">
+          <h3>Rules</h3>
+          <p>- If correct → get the hint.<br>- If wrong → you're out of the game. You have only one chance.</p>
+        </div>
+      </aside>
+    </main>
+
+    <!-- card reveal popup (click to flip) -->
+    <div id="cardReveal" class="card-reveal" role="dialog" aria-hidden="true">
+      <div class="card" id="cardRevealBox">
+        <div class="front">
+          <div class="bignum" id="revealNumber">1</div>
+          <div style="font-weight:900;font-size:20px">CARD</div>
+          <div class="click-to-flip">Click to reveal question</div>
+        </div>
+        <div class="back">
+          <div style="font-weight:900;font-size:20px">Revealing…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- modal -->
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="box" id="modalBox">
+        <h2 id="modalTitle"></h2>
+        <p id="modalText"></p>
+        <div style="display:flex;justify-content:center;gap:12px;margin-top:8px;">
+          <button id="modalOk" class="btn-cta" style="background:var(--accent-blue)">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- folded paper result panel (creative result reveal) -->
+    <div class="paper-wrap" id="paperWrap" role="dialog" aria-hidden="true">
+      <div id="confettiContainer" aria-hidden="true"></div>
+      <div class="paper" id="paperBox">
+        <div class="fold-top" id="paperFold">Result</div>
+        <div class="paper-body">
+          <h3 id="paperTitle">Title</h3>
+          <div id="paperContent">Details</div>
+        </div>
+        <div class="paper-cta"><button id="paperOk" class="ok-btn">OK</button></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* ----------------- QUESTIONS: imported from faran ALL_QUESTIONS and adapted to this UI ----------------- */
+    const QUESTIONS = [
+      { q: "How many times does the digit 9 appear between 1 and 100?", type: "mc", opts: ["11","10","20","19"], ans: 2, hint: "9 occurs 10 times in the units place and 10 times in the tens place → total 20." },
+      { q: "If 1 = 3, 2 = 3, 3 = 5, 4 = 4, 5 = 4, then what is 6?", type: "mc", opts: ["3","4","5","6"], ans: 0, hint: "Value equals number of letters in the English word (six = 3 letters)." },
+      { q: "Find the missing number: 11 → 121, 13 → 169, 15 → 225, 17 → ?", type: "mc", opts: ["255","289","300","324"], ans: 1, hint: "Each output is the square of the number (17² = 289)." },
+      { q: "What is the next number? 5, 10, 20, 40, ?", type: "mc", opts: ["60","70","80","90"], ans: 2, hint: "The numbers double each time (×2 pattern)." },
+      { q: "What is 0.1 × 0.1?", type: "mc", opts: ["1","0.1","0.01","0.001"], ans: 2, hint: "Multiply decimals → move two places right (1 decimal + 1 decimal = 2 decimals)." },
+      { q: "Which is greater? ¾ or ⅔", type: "mc", opts: ["¾","⅔","Both equal","None"], ans: 0, hint: "0.75 is greater than 0.66." },
+      { q: "If 1 hour = 60 minutes, then 2.5 hours = ?", type: "mc", opts: ["100","150","120","180"], ans: 1, hint: "2.5 × 60 = 150 minutes." },
+      { q: "Solve: 18 ÷ 3 × 2", type: "mc", opts: ["3","4","12","6"], ans: 2, hint: "Follow BODMAS: 18÷3 = 6, then 6×2 = 12." },
+      { q: "What is 30% of 20?", type: "mc", opts: ["4","5","6","8"], ans: 2, hint: "30% = 0.3 → 0.3 × 20 = 6." },
+      { q: "Roman numeral for 50 is:", type: "mc", opts: ["V","X","M","L"], ans: 3, hint: "In Roman numerals, L represents 50." },
+      { q: "Solve: 3x – 2 = 4x + 5", type: "mc", opts: ["–7","7","–5","5"], ans: 0, hint: "Rearranging: 3x – 4x = 5 + 2 → –x = 7 → x = –7." },
+      { q: "(1/3 + 1/6) ÷ (1/2)", type: "mc", opts: ["1","2","3","1.5"], ans: 0, hint: "1/3 + 1/6 = 1/2; (1/2) ÷ (1/2) = 1." },
+      { q: "1002003001 × 9 = ?", type: "mc", opts: ["9018027009","90018027009","9027030009","90027018009"], ans: 0, hint: "Multiply each block by 9." },
+      { q: "If (x – 4)(x – 6) = 0, roots are:", type: "mc", opts: ["4 & 5","4 & 6","–4 & 6","0 & 4"], ans: 1, hint: "Factors equal zero → x = 4 or x = 6." },
+      { q: "If selling price = 120% of cost price, profit% = ?", type: "mc", opts: ["20%","25%","10%","15%"], ans: 0, hint: "120% – 100% = 20% profit." },
+      { q: "Solve: 0.3 + 0.03 + 0.003", type: "mc", opts: ["0.33","0.333","0.303","0.36"], ans: 1, hint: "Add tenths, hundredths, thousandths." },
+      { q: "If x/4 = 12/3, find x.", type: "mc", opts: ["16","12","20","24"], ans: 0, hint: "12/3 = 4 → x = 4×4 = 16." },
+      { q: "1/2 of 1/2 is:", type: "mc", opts: ["1","1/4","1/2","1/3"], ans: 1, hint: "1/2 × 1/2 = 1/4." },
+      { q: "What is 0.25 as a fraction?", type: "mc", opts: ["1/3","1/2","1/4","2/5"], ans: 2, hint: "25/100 = 1/4." },
+      { q: "What is 1% of 200?", type: "mc", opts: ["0.2","20","1","2"], ans: 3, hint: "200 × 1/100 = 2." },
+      { q: "20% of 50:", type: "mc", opts: ["5","10","8","15"], ans: 1, hint: "1/5 of 50 = 10." },
+      { q: "Convert 3 km to meters:", type: "mc", opts: ["100","300","2000","3000"], ans: 3, hint: "1 km = 1000 m." },
+      { q: "⅕ of 25 is:", type: "mc", opts: ["2","4","5","6"], ans: 2, hint: "25÷5 = 5." },
+      { q: "75% written as a decimal × 10 is:", type: "mc", opts: ["0.75","7.5","75","0.075"], ans: 1, hint: "75% = 0.75, 0.75 × 10 = 7.5." },
+      { q: "1 crore = ? lakh", type: "mc", opts: ["1","10","100","1000"], ans: 2, hint: "1 crore = 100 lakhs." },
+      { q: "70% of 10 = ?", type: "mc", opts: ["5","7","3","10"], ans: 1, hint: "(70/100)×10 = 7." },
+      { q: "Perimeter of rectangle with length 5 and breadth 3 is?", type: "mc", opts: ["10","15","20","16"], ans: 3, hint: "2(5+3) = 16." },
+      { q: "⅔ of 90 =", type: "mc", opts: ["30","60","45","75"], ans: 1, hint: "(2/3)×90 = 60." },
+      { q: "14% of 100 =", type: "mc", opts: ["14","10","18","12"], ans: 0, hint: "% of 100 is the same value." },
+      { q: "Which number is both odd and prime?", type: "mc", opts: ["21","39","19","15"], ans: 2, hint: "19 is prime & odd." },
+      { q: "Which is greater: √45 or 7?", type: "mc", opts: ["√45","7","Both equal","Cannot say"], ans: 1, hint: "√45 ≈ 6.71 < 7." },
+      { q: "If 2x – 3 = 9, find x + 4.", type: "mc", opts: ["9","10","11","12"], ans: 1, hint: "x = 6 → x+4=10." },
+      { q: "If 4³ = 64, what is 0.4³?", type: "mc", opts: ["6.4","0.064","0.64","0.0064"], ans: 1, hint: "Move decimal three times." },
+      { q: "Solve: 6⅔ – 2½", type: "mc", opts: ["4","4⅙","3⅙","2⅓"], ans: 1, hint: "Convert to improper → subtract → 25/6 = 4⅙." },
+      { q: "15% of 80 + 25% of 40 =", type: "mc", opts: ["22","28","30","20"], ans: 0, hint: "12 + 10 = 22." },
+      { q: "Solve: (4/5) ÷ (2/15)", type: "mc", opts: ["2","4","6","8"], ans: 2, hint: "Multiply by reciprocal (4/5 × 15/2)." },
+      { q: "If 2x = 3y and x = 6, find y.", type: "mc", opts: ["3","6","4","8"], ans: 2, hint: "12 = 3y → y=4." },
+      { q: "If 12 × 12 = 144, then what is 12 × 1.24?", type: "mc", opts: ["14.48","14.88","15.24","12.48"], ans: 1, hint: "12 × 1.24 = 12 × 124/100 = 14.88." },
+      { q: "If 3^(x+1) = 27, then x equals:", type: "mc", opts: ["1","2","3","0"], ans: 1, hint: "3^(x+1)=3³ → x+1=3 → x=2." },
+      { q: "If 1/x = 0.25, find x.", type: "mc", opts: ["2.5","0.25","1/4","4"], ans: 3, hint: "1/x = 1/4 → x=4." },
+      { q: "If 3⁵ = 243, then 3⁶ = ?", type: "mc", opts: ["486","729","243","512"], ans: 1, hint: "Multiply 243 × 3 = 729." },
+      { q: "If tanθ = 1, θ = ?", type: "mc", opts: ["0°","45°","90°","180°"], ans: 1, hint: "tan45 = 1." },
+      { q: "If a = 12, b = 7, find a² – b².", type: "mc", opts: ["72","95","88","49"], ans: 1, hint: "a² – b² = 144 – 49 = 95." },
+      { q: "Sum of digits of 7⁴", type: "mc", opts: ["9","16","7","11"], ans: 2, hint: "7⁴ = 2401, sum = 2+4+0+1 = 7." },
+      { q: "Simplify: √128", type: "mc", opts: ["4√2","6√2","8√2","10√2"], ans: 2, hint: "128=64×2 → 8√2." },
+      { q: "A = 2, B = 5. Find (AB + A/B).", type: "mc", opts: ["10","10.4","12","9.8"], ans: 1, hint: "2×5 + 2/5 = 10 + 0.4 = 10.4." },
+      { q: "If a dice is rolled twice, what is the probability of getting a 6 both times?", type: "mc", opts: ["1/6","1/12","1/18","1/36"], ans: 3, hint: "(1/6) × (1/6) = 1/36." },
+      { q: "What is the mean of the first ten natural numbers?", type: "mc", opts: ["5","5.5","6","4.5"], ans: 1, hint: "Mean = (1 + 10) / 2 = 5.5." },
+      { q: "What is the value of the mathematical constant 'e' approximately equal to?", type: "mc", opts: ["2.718","3.141","1.414","1.618"], ans: 0, hint: "The constant e (Euler's number) is approximately 2.718." },
+      { q: "If the radius of a circle is doubled, its area becomes ___ times the original.", type: "mc", opts: ["2","4","8","16"], ans: 1, hint: "Area = πr². Doubling r makes area ×4." }
+    ];
+
+  /* ----------------- State and UI wiring (adapted from snighdha + card flow) ----------------- */
+  let qPool = [];
+  let currentIndex = 0;
+  let score = 0;
+  let cardOrder = [];
+  let selectedQuestionIndex = null; // index into qPool when a card is chosen
+  let selectedDisplayIndex = null; // which displayed card (1..n) was chosen
+  let answeredCount = 0;
+  // per-question timer (90 seconds)
+  let questionTimer = null;
+  let timeLeft = 0; // seconds
+
+  const home = document.getElementById('home');
+  const startBtn = document.getElementById('startBtn');
+  const cardGridSection = document.getElementById('cardGridSection');
+  const cardGridEl = document.getElementById('cardGrid');
+  const cardReveal = document.getElementById('cardReveal');
+  const revealNumberEl = document.getElementById('revealNumber');
+  const quizArea = document.getElementById('quizArea');
+  const qText = document.getElementById('qText');
+  const qNum = document.getElementById('qNum');
+  const optionsEl = document.getElementById('options');
+  const scoreEl = document.getElementById('score');
+  const scoreMaxEl = document.getElementById('scoreMax');
+  const progTxt = document.getElementById('progTxt');
+  const hintBox = document.getElementById('hintBox');
+  const timerEl = document.getElementById('timer');
+  const modal = document.getElementById('modal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalText = document.getElementById('modalText');
+  const modalOk = document.getElementById('modalOk');
+  const events = document.getElementById('events');
+  const scaleProgress = document.getElementById('scaleProgress');
+
+    function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } }
+
+    function prepareQuiz(){
+      qPool = QUESTIONS.map(q => JSON.parse(JSON.stringify(q)));
+      shuffle(qPool);
+      // create a random card order (each card maps to a question index in qPool)
+      cardOrder = Array.from({ length: qPool.length }, (_, i) => i).sort(() => Math.random() - 0.5);
+  currentIndex = 0; score = 0; answeredCount = 0; updateScoreUI(); updateProgressUI(); addEvent('Quiz prepared. Ready to start.'); scoreMaxEl.innerText = qPool.length; document.getElementById('progTxt').innerText = `0/${qPool.length}`;
+      renderCardGrid();
+    }
+
+    function startQuiz(){
+      // hide home and show card grid (cards are the entry point)
+      home.style.display = 'none';
+      cardGridSection.style.display = 'block';
+      quizArea.style.display = 'none';
+      addEvent('Quest started. Choose a card.');
+    }
+
+    function renderCardGrid(){
+      if(!cardGridEl) return;
+      cardGridEl.innerHTML = '';
+      cardOrder.forEach((qIndex, displayIndex) => {
+        const btn = document.createElement('button');
+        btn.className = 'card-btn';
+        btn.setAttribute('aria-label', `Card ${displayIndex+1}`);
+        btn.dataset.displayIndex = String(displayIndex);
+        // simple transparent number box (no white background), with spacing between items
+        btn.innerHTML = `<div class="numbox">${displayIndex + 1}</div>`;
+        btn.onclick = () => handleCardSelect(displayIndex);
+        cardGridEl.appendChild(btn);
+      });
+    }
+
+    function handleCardSelect(displayIndex){
+      // map display index to the question index in qPool
+      selectedQuestionIndex = cardOrder[displayIndex];
+      selectedDisplayIndex = displayIndex;
+      revealNumberEl.innerText = String(displayIndex + 1);
+      // show popup that instructs click to flip
+      cardReveal.style.display = 'flex';
+    }
+
+    // when user clicks reveal popup, animate flip then show question
+    const _cardRevealBox = document.getElementById('cardRevealBox');
+    _cardRevealBox.addEventListener('click', () => {
+      if(selectedQuestionIndex === null) return;
+      // start flip animation
+      _cardRevealBox.classList.add('flip');
+      _cardRevealBox.style.pointerEvents = 'none';
+      setTimeout(()=>{
+        // after flip, hide reveal and show quiz for selected question
+        _cardRevealBox.classList.remove('flip');
+        _cardRevealBox.style.pointerEvents = '';
+        cardReveal.style.display = 'none';
+        cardGridSection.style.display = 'none';
+        quizArea.style.display = 'block';
+        currentIndex = selectedQuestionIndex;
+        renderQuestion();
+        addEvent(`Card ${revealNumberEl.innerText} revealed -> Question ${currentIndex+1}`);
+      }, 700);
+    });
+
+  function restartToHome(){
+      // stop timer and go back to start screen without reshuffling questions so cards remain used until full refresh
+      stopQuestionTimer();
+      if(timerEl) timerEl.innerText = '1:30';
+      quizArea.style.display = 'none';
+      cardGridSection.style.display = 'none';
+      home.style.display = 'flex';
+      hintBox.innerText = '—';
+      selectedQuestionIndex = null;
+      selectedDisplayIndex = null;
+      addEvent('Returned to home.');
+      updateProgressUI();
+    }
+
+    function renderQuestion(){ const q = qPool[currentIndex]; qNum.innerText = `Question ${currentIndex+1} of ${qPool.length}`; qText.innerText = q.q; hintBox.innerText = '—'; progTxt.innerText = `${currentIndex}/${qPool.length}`; optionsEl.innerHTML = ''; q.opts.forEach((opt, idx) => { const btn = document.createElement('button'); btn.className = 'opt-btn'; btn.innerText = opt; btn.onclick = () => handleAnswer(idx === q.ans, idx, idx); optionsEl.appendChild(btn); }); // start per-question timer
+      startQuestionTimer(); }
+
+  // Timer helpers: start a 90s countdown for each question; on timeout, mark used and show a simple out-of-game modal
+  function startQuestionTimer(){ stopQuestionTimer(); timeLeft = 90; updateTimerUI(); questionTimer = setInterval(()=>{ timeLeft--; if(timeLeft <= 0){
+        stopQuestionTimer();
+        // mark this card used so it can't be attempted again
+        if(selectedDisplayIndex !== null){ const usedBtn = cardGridEl.querySelector(`[data-display-index="${selectedDisplayIndex}"]`); if(usedBtn){ usedBtn.disabled = true; usedBtn.style.opacity = '0.45'; usedBtn.style.cursor = 'not-allowed'; } }
+        answeredCount++; updateProgressUI();
+        // show correct answer and explanation on timeout
+        const q = qPool[currentIndex];
+        showAnswerExplanationModal("Time's up!", q.ans, q.hint || 'No explanation available.', () => { addEvent(`Timed out at Q${currentIndex+1}. Player out.`); restartToHome(); }, true);
+      } else { updateTimerUI(); } }, 1000); }
+
+  function stopQuestionTimer(){ if(questionTimer){ clearInterval(questionTimer); questionTimer = null; } }
+
+  function updateTimerUI(){ if(!timerEl) return; const mm = Math.floor(timeLeft/60); const ss = String(timeLeft%60).padStart(2,'0'); timerEl.innerText = `${mm}:${ss}`; }
+
+    function handleAnswer(isCorrectBool, idx, rawIndex){
+      // stop the question timer as user has answered
+      stopQuestionTimer();
+      const q = qPool[currentIndex];
+      const correct = (rawIndex === q.ans);
+      // mark card used (attempts allowed only once)
+      if(selectedDisplayIndex !== null){
+        const usedBtn = cardGridEl.querySelector(`[data-display-index="${selectedDisplayIndex}"]`);
+        if(usedBtn){ usedBtn.disabled = true; usedBtn.style.opacity = '0.45'; usedBtn.style.cursor = 'not-allowed'; }
+      }
+      // increment answered count regardless of correct/wrong
+      answeredCount++;
+      updateProgressUI();
+
+      if(correct){
+        score++; updateScoreUI();
+        // correct answer flow: show hint message and place hint
+        showModal('Correct Answer', 'Take Next Hint from our Member', () => {
+          hintBox.innerText = q.hint || 'Good job!';
+          addEvent(`Correct — Q${currentIndex+1}: hint shown.`);
+          selectedQuestionIndex = null;
+          selectedDisplayIndex = null;
+          restartToHome();
+        });
+      } else {
+        // wrong answer -> show correct answer, explanation and out-of-game message
+        showAnswerExplanationModal('Wrong Answer', q.ans, q.hint || 'No explanation provided.', () => {
+          addEvent(`Wrong at Q${currentIndex+1}. Player out.`);
+          selectedQuestionIndex = null;
+          selectedDisplayIndex = null;
+          restartToHome();
+        }, true);
+      }
+    }
+
+    function updateScoreUI(){ scoreEl.innerText = score; }
+  function updateProgressUI(){ const pct = Math.round((answeredCount / qPool.length) * 100); scaleProgress.style.width = pct + '%'; progTxt.innerText = `${answeredCount}/${qPool.length}`; }
+
+    function showPaperResult(title, htmlContent, cb, isFinalWrong=false){
+      const wrap = document.getElementById('paperWrap');
+      const box = document.getElementById('paperBox');
+      const fold = document.getElementById('paperFold');
+      const pTitle = document.getElementById('paperTitle');
+      const pContent = document.getElementById('paperContent');
+      const pOk = document.getElementById('paperOk');
+      const confettiRoot = document.getElementById('confettiContainer');
+      // reset classes
+      box.classList.remove('wrong','success');
+      if(isFinalWrong) box.classList.add('wrong');
+      if(title && title.toLowerCase().includes('correct')) box.classList.add('success');
+      // set content
+      pTitle.innerText = title;
+      pContent.innerHTML = htmlContent;
+      // make the paper pop in larger with entrance animation
+      box.style.animation = 'paperEntrance .48s cubic-bezier(.2,.9,.25,1) forwards';
+      // prepare animations
+      fold.style.transform = 'rotateX(-90deg)';
+      const body = box.querySelector('.paper-body');
+      body.style.opacity = '0'; body.style.transform = 'translateY(-10px) scale(0.98)';
+      // show
+      wrap.style.display = 'flex'; wrap.setAttribute('aria-hidden','false');
+      // clear any previous confetti
+      if(confettiRoot) confettiRoot.innerHTML = '';
+      // if success, create confetti pieces
+      if(box.classList.contains('success') && confettiRoot){
+        const colors = ['#ffd166','#ff7b00','#ffd1a3','#8be9a8','#8be9ff','#ff6b6b'];
+        for(let i=0;i<24;i++){
+          const el = document.createElement('div');
+          el.className = 'confetti-piece';
+          el.style.left = (10 + Math.random()*80) + '%';
+          el.style.top = (Math.random()*10) + '%';
+          el.style.background = colors[Math.floor(Math.random()*colors.length)];
+          el.style.transform = `rotate(${Math.random()*360}deg)`;
+          el.style.animation = `confettiFall ${1.6 + Math.random()*1.4}s linear ${Math.random()*0.2}s forwards`;
+          el.style.opacity = '0.95';
+          el.style.width = `${6 + Math.random()*12}px`;
+          el.style.height = `${8 + Math.random()*14}px`;
+          confettiRoot.appendChild(el);
+        }
+      }
+      // animate fold then body
+      requestAnimationFrame(()=>{
+        fold.style.animation = 'unfoldTop .72s cubic-bezier(.2,.9,.25,1) forwards';
+        setTimeout(()=>{ body.style.animation = 'bodyPop .6s ease forwards'; pOk.focus(); }, 220);
+        // if wrong, add shake to the paper
+        if(box.classList.contains('wrong')){
+          box.classList.add('shake');
+        }
+      });
+      // click handler
+      function closePaper(){
+        wrap.style.display = 'none'; wrap.setAttribute('aria-hidden','true');
+        box.classList.remove('wrong','success');
+        // remove shake class and any entrance animation
+        box.classList.remove('shake');
+        box.style.animation = '';
+        fold.style.animation = ''; body.style.animation = '';
+        // clear confetti if present
+        if(confettiRoot) confettiRoot.innerHTML = '';
+        if(cb) cb(); pOk.removeEventListener('click', closePaper);
+      }
+      pOk.onclick = closePaper;
+    }
+
+    // Backwards-compatible functions that use paper result panel
+    function showModal(title, text, cb, isFinalWrong=false){
+      showPaperResult(title, `<div>${text}</div>`, cb, isFinalWrong);
+    }
+
+    function showAnswerExplanationModal(title, correctAns, explanation, cb, isFinalWrong=false){
+      // correctAns can be an index (preferred) or a string; if index, derive letter + text
+      let displayText = '';
+      if(typeof correctAns === 'number'){
+        // prefer to look up the answer from the question specified by currentIndex
+        const q = qPool[currentIndex];
+        const optText = (q && q.opts && q.opts[correctAns]) ? q.opts[correctAns] : '';
+        const letter = String.fromCharCode(65 + correctAns);
+        displayText = `${letter}. ${optText}`;
+      } else {
+        displayText = correctAns;
+      }
+      // If this is a final/wrong result, include the out-of-game message
+      const outMsg = isFinalWrong ? `<div style="margin-top:12px;font-weight:900;color:var(--modal-wrong);font-size:16px">You are out of the game.</div>` : '';
+      // choose explanation color: red for wrong results, muted otherwise
+      const explainColor = isFinalWrong ? 'var(--modal-wrong)' : 'var(--muted)';
+      const html = `
+        <div style="margin-bottom:10px;font-size:18px"><strong>Correct Answer:</strong> ${displayText}</div>
+        <div style="color:${explainColor};margin-top:8px;font-size:15px">${explanation}</div>
+        ${outMsg}
+      `;
+      showPaperResult(title, html, cb, isFinalWrong);
+    }
+
+  function addEvent(txt){ if(!events) return; const t = new Date(); const ts = t.toLocaleTimeString(); events.innerHTML = `<div style="margin-bottom:8px">[${ts}] ${txt}</div>` + events.innerHTML; }
+
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' && modal.style.display === 'flex'){ modalOk.click(); } });
+    startBtn.addEventListener('click', () => { startQuiz(); });
+
+    /* init */
+    prepareQuiz(); addEvent('Welcome to Ganith — Start the Quest!');
+  </script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+TREASURE HUNT ( TECHNICAL HINTS )
+Q1. How many times does the digit 9 appear between 1 and 100 ?
+A. 11 B. 10 C. 20 D. 19
+ANSWER: C) 20
+Logic: 9 occurs 10 times in the units place and 10 times in the tens place → total 20.
+Q2. If 1 = 3, 2 = 3, 3 = 5, 4 = 4, 5 = 4, then what is 6 ?
+A. 3 B. 4 C. 5 D. 6
+ANSWER: A) 3
+Logic: Value equals number of letters in the English word (six = 3 letters).
+Q3. Find the missing number :
+11 → 121 , 13 → 169 , 15 → 225 , 17 → ?
+A) 255 B) 289 C) 300 D) 324
+Answer : B) 289
+Logic: Each output is the square of the number (17² = 289).
+Q4. What is the next number? 5, 10, 20, 40, ?
+A) 60 B) 70 C) 80 D) 90
+Answer : C) 80
+Logic: The numbers double each time (×2 pattern).
+Q5. What is 0.1 × 0.1?
+A) 1 B) 0.1 C) 0.01 D) 0.001
+Answer : C) 0.01
+Logic: Multiply decimals → move two places right (1 decimal + 1 decimal = 2 decimals).
+Q6. Which is greater? ¾ or ⅔
+A) ¾ B) ⅔ C) Both equal D) None
+Answer : A) ¾
+Logic: 0.75 is greater than 0.66.
+Q7. If 1 hour = 60 minutes, then 2.5 hours = ?
+A) 100 B) 150 C) 120 D) 180
+Answer: B) 150
+Logic: 2.5 × 60 = 150 minutes.
+1
+Q8. Solve: 18 ÷ 3 × 2
+A) 3 B) 4 C) 12 D) 6
+Answer : C) 12
+Logic: Follow BODMAS: 18÷3 = 6, then 6×2 = 12.
+Q9. What is 30% of 20?
+A) 4 B) 5 C) 6 D) 8
+Answer: C) 6
+Logic: 30% = 0.3 → 0.3 × 20 = 6.
+Q10. Roman numeral for 50 is:
+A) V B) X C) M D) L
+Answer : D) L
+Logic: In Roman numerals, L represents 50.
+Q11. Solve: 3x – 2 = 4x + 5
+A) –7 B) 7 C) –5 D) 5
+Answer: A) –7
+Explanation: Rearranging: 3x – 4x = 5 + 2 → –x = 7 → x = –7.
+Q12. (1/3 + 1/6) ÷ (1/2)
+A) 1 B) 2 C) 3 D) 1.5
+Answer: A) 1
+Explanation: 1/3 + 1/6 = 1/2; (1/2) ÷ (1/2) = 1.
+Q13. 1002003001 × 9 = ?
+A) 9018027009 B) 90018027009 C) 9027030009 D) 90027018009
+Answer: A) 9018027009
+Explanation: Multiply each block by 9
+Q14. If (x – 4)(x – 6) = 0, roots are:
+A) 4 & 5 B) 4 & 6 C) –4 & 6 D) 0 & 4
+Answer: B) 4 & 6
+Explanation: Factors equal zero → x = 4 or x = 6.
+2
+Q15. If selling price = 120% of cost price, profit% = ?
+A) 20% B) 25% C) 10% D) 15%
+Answer: A) 20%
+Explanation: 120% – 100% = 20% profit.
+Q16. Solve: 0.3 + 0.03 + 0.003
+A) 0.33 B) 0.333 C) 0.303 D) 0.36
+Answer: B) 0.333
+Explanation: Add tenths, hundredths, thousandths.
+Q17. If x/4 = 12/3, find x.
+A) 16 B) 12 C) 20 D) 24
+Answer: A) 16
+Explanation: 12/3 = 4 → x = 4×4 = 16.
+Q18. 1/2 of 1/2 is:
+A) 1 B) 1/4 C) 1/2 D) 1/3
+Answer: B) 1/4
+Explanation: 1/2 × 1/2 = 1/4.
+Q19. What is 0.25 as a fraction?
+A) 1/3 B) 1/2 C) 1/4 D) 2/5
+Answer: C) 1/4
+Explanation: 25/100 = 1/4.
+Q20. What is 1% of 200?
+A) 0.2 B) 20 C) 1 D) 2
+Answer: D) 2
+Explanation: 200 × 1/100 = 2.
+Q21. 20% of 50:
+A) 5 B) 10 C) 8 D) 15
+Answer: B) 10
+Explanation: 1/5 of 50 = 10.
+3
+Q22. Convert 3 km to meters:
+A) 100 B) 300 C) 2000 D) 3000
+Answer: D) 3000
+Explanation: 1 km = 1000 m.
+Q23. ⅕ of 25 is:
+A) 2 B) 4 C) 5 D) 6
+Answer: C) 5
+Explanation: 25÷5 = 5.
+Q24. 75% written as a decimal × 10 is:
+A) 0.75 B) 7.5 C) 75 D) 0.075
+Answer: B) 7.5
+Logic: 75% = 7.5 x 10 = 7.5, 0.75 × 100 = 75
+Q25. 1 crore = ? lakh
+A) 1 B) 10 C) 100 D) 1000
+Answer: C) 100
+Explanation: 1 crore = 100 lakhs.
+Q26. 70% of 10 = ?
+A) 5 B) 7 C) 3 D) 10
+Answer: B) 7
+Explanation: (70/100)×10 = 7.
+Q27. Perimeter of rectangle with length 5 and breadth 3 is?
+A) 10 B) 15 C) 20 D) 16
+Answer: D) 16
+Explanation: 2(5+3) = 16.
+Q28. ⅔ of 90 =
+A) 30 B) 60 C) 45 D) 75
+Answer: B) 60
+Explanation: (2/3)×90 = 60.
+4
+Q29. 14% of 100 =
+A) 14 B) 10 C) 18 D) 12
+Answer: A) 14
+Explanation: % of 100 is the same value.
+Q30. Which number is both odd and prime?
+A) 21 B) 39 C) 19 D) 15
+Answer: C) 19
+Explanation: 19 is prime & odd.
+Q31. Which is greater: √45 or 7?
+A) √45 B) 7 C) Both equal D) Cannot say
+Answer: B) 7
+Explanation: √45 ≈ 6.71 < 7.
+Q32. If 2x – 3 = 9, find x + 4.
+A) 9 B) 10 C) 11 D) 12
+Answer: B) 10
+Explanation: x = 6 → x+4=10
+Q33. If 4³ = 64, what is 0.4³?
+A) 6.4 B) 0.064 C) 0.64 D) 0.0064
+Answer: B) 0.064
+Explanation: Move decimal three times.
+Q34. Solve: 6⅔ – 2½
+A) 4 B) 4⅙ C) 3⅙ D) 2⅓
+Answer: B (4⅙)
+Explanation: Convert to improper → subtract → 25/6 = 4⅙.
+Q35. 15% of 80 + 25% of 40 =
+A) 22 B) 28 C) 30 D) 20
+Answer: A (22)
+Explanation: 12 + 10 = 22.
+5
+Q36. Solve: (4/5) ÷ (2/15)
+A) 2 B) 4 C) 6 D) 8
+Answer: C) 6
+Explanation: Multiply by reciprocal ( 4/5 × 15/2 )
+Q37. If 2x = 3y and x = 6, find y.
+A) 3 B) 6 C) 4 D) 8
+Answer: C) 4
+Explanation: 12 = 3y → y=4.
+Q38. If 12 × 12 = 144, then what is 12 × 1.24?
+A) 14.48 B) 14.88 C) 15.24 D) 12.48
+Answer: B) 14.88
+Explanation: 12 × 1.24 = 12 ×124/100 = 14.88
+Q39. If 3^(x+1) = 27, then x equals:
+A) 1 B) 2 C) 3 D) 0
+Answer: B) 2
+Explanation: 3^(x+1)=3³ → x+1=3→ x=2.
+Q40. If 1/x = 0.25, find x.
+A) 2.5 B) 0.25 C) 1/4 D) 4
+Answer: D) 4
+Explanation: 1/x = 1/4→ x=4.
+Q41. If 3⁵ = 243, then 3⁶ = ?
+A) 486 B) 729 C) 243 D) 512
+Answer : B) 729
+Explanation: Multiply 243 × 3 = 729
+Q42. If tanθ = 1, θ = ?
+A) 0° B) 45° C) 90° D) 180°
+Answer: B) 45°
+Explanation: tan45 = 1.
+6
+Q43. If a = 12, b = 7, find a² – b².
+A) 72 B) 95 C) 88 D) 49
+Correct answer: B) 95
+Explanation: a² – b² = 144 – 49 = 95
+Q44. Sum of digits of 7⁴
+A) 9 B) 16 C) 7 D) 11
+Answer: C) 7
+Explanation: (2+4+0+1) = 7
+Q45. Simplify: √128
+A) 4√2 B) 6√2 C) 8√2 D) 10√2
+Answer: C) 8√2
+Explanation : 128=64×2→8√2.
+Q46. A = 2, B = 5. Find (AB + A/B).
+A) 10 B) 10.4 C) 12 D) 9.8
+Answer: B) 10.4
+Explanation: 2x5 + 2/5 = 10 + 0.4 = 10.4
+Q47. If a dice is rolled twice, what is the probability of getting a 6 both times?
+A) 1/6 B) 1/12 C) 1/18 D) 1/36
+Answer: D) 1/36
+Explanation: Probability of 6 in one roll = 1/6.
+Two independent rolls → (1/6) × (1/6) = 1/36.
+Q48. What is the mean of the first ten natural numbers?
+A) 5 B) 5.5 C) 6 D) 4.5
+Answer: B) 5.5
+Explanation: First 10 natural numbers are 1 to 10.
+Mean = (1 + 10) / 2 = 5.5.
+7
+Q49. What is the value of the mathematical constant 'e' approximately equal to?
+A) 2.718 B) 3.141 C) 1.414 D) 1.618
+Answer: A) 2.718
+Explanation: The constant e (Euler’s number) is approximately 2.718
+Q50. If the radius of a circle is doubled, its area becomes ___ times the original.
+A) 2 B) 4 C) 8 D) 16
+Answer: B) 4
+Explanation: Area = πr².
+If radius becomes 2r → New area = π(2r)² = 4πr² → 4 times the original.
+8
